@@ -1,0 +1,191 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-accent: #f26b1d;
+  --color-accent-soft: rgba(242, 107, 29, 0.16);
+  --color-accent-fg: #0b0b0b;
+  --color-glow: rgba(242, 107, 29, 0.42);
+  --color-garden: #1f3d2e;
+  --color-surface: #111111;
+  --color-surface-2: #171717;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background: #0b0b0b;
+  color: #e7e5e4;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-accent-fg);
+}
+
+.font-display,
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display), "Arial Narrow", Impact, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+svg {
+  flex-shrink: 0;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.btn-press {
+  transition:
+    transform 0.15s ease,
+    filter 0.15s ease,
+    box-shadow 0.2s ease;
+}
+
+.btn-press:hover {
+  filter: brightness(1.08);
+}
+
+.btn-press:active {
+  transform: scale(0.97);
+}
+
+.hero-enter {
+  opacity: 1;
+  transform: none;
+}
+
+.hero-bg-glow {
+  background:
+    radial-gradient(ellipse 70% 50% at 20% 30%, rgba(242, 107, 29, 0.18), transparent 60%),
+    radial-gradient(ellipse 50% 40% at 80% 70%, rgba(31, 61, 46, 0.22), transparent 55%);
+}
+
+.hero-lines {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(to bottom, black 20%, transparent 85%);
+}
+
+.section-alt {
+  background: linear-gradient(180deg, #0f0f0f 0%, #0b0b0b 100%);
+}
+
+.club-surface {
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(242, 107, 29, 0.16), transparent 55%),
+    linear-gradient(180deg, #14110e 0%, #0b0b0b 100%);
+}
+
+.gallery-card img {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .gallery-card:hover img {
+    transform: scale(1.06);
+  }
+}
+
+.reveal {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-enter {
+    animation: hero-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hero-enter-delay-1 {
+    animation-delay: 0.05s;
+  }
+  .hero-enter-delay-2 {
+    animation-delay: 0.1s;
+  }
+  .hero-enter-delay-3 {
+    animation-delay: 0.16s;
+  }
+  .hero-enter-delay-4 {
+    animation-delay: 0.22s;
+  }
+
+  @keyframes hero-in {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 14px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .js-reveal .reveal:not(.is-visible) {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+
+  .js-reveal .reveal {
+    transition:
+      opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .js-reveal .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  .js-reveal .reveal-delay-1.is-visible {
+    transition-delay: 0.05s;
+  }
+  .js-reveal .reveal-delay-2.is-visible {
+    transition-delay: 0.12s;
+  }
+  .js-reveal .reveal-delay-3.is-visible {
+    transition-delay: 0.18s;
+  }
+  .js-reveal .reveal-delay-4.is-visible {
+    transition-delay: 0.24s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-enter,
+  .reveal,
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    animation: none;
+  }
+
+  .gallery-card img {
+    transition: none;
+  }
+}
+
+/* hide scrollbar for mobile carousel but keep scroll */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
